@@ -18,11 +18,16 @@
 		{ field: 'email', label: 'Email' }
 	];
 
+	// The search the user last asked for. It follows the loaded data, but is updated as soon as a
+	// navigation starts, so a second action before the first finishes builds on the newest state.
+	let requested = $derived(data.search);
+
 	let sortField = $derived(data.search.sort.replace(/^-/, ''));
 	let sortDesc = $derived(data.search.sort.startsWith('-'));
 
 	function navigate(patch: Partial<UserSearch>) {
-		const next = { ...data.search, ...patch };
+		const next = { ...requested, ...patch };
+		requested = next;
 		const query: Record<string, string> = {
 			...(next.id ? { id: next.id } : {}),
 			...(next.name ? { name: next.name } : {}),
