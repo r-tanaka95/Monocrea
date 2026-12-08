@@ -1,10 +1,11 @@
-# Monocrea Technical Training
+# User Management
 
-ユーザー管理アプリ（検索・登録・更新・削除）を題材にした技術研修の成果物です。
+ユーザーの検索・登録・更新・削除を行う Web アプリケーションです。
+SvelteKit のフロントエンド、Quarkus の REST API、PostgreSQL で構成しています。
 
 | ディレクトリ | 内容 | 主な技術 |
 |---|---|---|
-| [`mono-front/`](mono-front/) | フロントエンド（ユーザー検索画面・ユーザー詳細画面、Svelte Tutorial） | SvelteKit 3 / Svelte 5 / TypeScript |
+| [`mono-front/`](mono-front/) | フロントエンド（ユーザー検索画面・ユーザー詳細画面） | SvelteKit 3 / Svelte 5 / TypeScript |
 | [`mono-back/`](mono-back/) | REST API（json-server と同じ仕様）と Integration Test | Quarkus 4 / Hibernate ORM Panache / Flyway / PostgreSQL / REST Assured |
 | [`mono-e2e/`](mono-e2e/) | End to End Test | Playwright |
 | [`compose.yaml`](compose.yaml) | PostgreSQL（Docker） | Docker Compose |
@@ -32,7 +33,7 @@
 
 ### Windows（Chocolatey）
 
-管理者として起動したコマンドプロンプトで実行します（Chocolatey のインストール方法は研修資料を参照）。
+管理者として起動したコマンドプロンプトで実行します（Chocolatey は https://chocolatey.org/install の手順でインストール）。
 
 ```bat
 choco install -y git corretto21jdk maven docker-desktop vscode nodejs-lts pnpm
@@ -129,11 +130,9 @@ pnpm dev --open
 
 | 画面 | URL |
 |---|---|
-| トップ | `/` |
-| ユーザー検索 | `/users`（ユーザーID・ユーザー名で検索、列見出しクリックでソート、ページネーション） |
+| ユーザー検索（トップ `/` からも遷移） | `/users`（ユーザーID・ユーザー名で検索、列見出しクリックでソート、ページネーション） |
 | ユーザー新規登録 | `/users/new` |
 | ユーザー詳細（更新・削除） | `/users/{id}` |
-| Svelte Tutorial（Introduction〜Bindings） | `/tutorial` |
 
 ### （参考）json-server で動かす場合
 
@@ -252,7 +251,7 @@ mono-front/
   src/routes/users/+page.(ts|svelte) ユーザー検索画面（load で取得、URL に検索条件を保持）
   src/routes/users/new/              ユーザー新規登録
   src/routes/users/[id]/             ユーザー詳細（更新・削除）
-  src/routes/tutorial/               Svelte Tutorial
+  src/routes/tutorial/               Svelte Tutorial の演習（Introduction〜Bindings、/tutorial）
   mock/db.seed.json                  json-server の初期データ
 mono-back/
   src/main/resources/db/migration/   Flyway マイグレーション（users テーブル）

@@ -76,7 +76,7 @@
 </script>
 
 <svelte:head>
-	<title>User Search | mono-front</title>
+	<title>User Search | User Management</title>
 </svelte:head>
 
 <h1>User Search</h1>
@@ -190,17 +190,20 @@
 		flex-wrap: wrap;
 		gap: 1rem;
 		align-items: end;
-		margin-bottom: 1rem;
+		margin-bottom: 1.5rem;
+		padding: 1rem 1.25rem;
+		background: #fff;
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
 	}
 	.search label {
 		display: grid;
-		gap: 0.25rem;
+		gap: 0.3rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 	}
 	.search input {
-		font: inherit;
-		padding: 0.35rem 0.5rem;
-		font-weight: normal;
+		width: 14rem;
 	}
 	.buttons {
 		display: flex;
@@ -208,31 +211,45 @@
 		align-items: center;
 	}
 	.new {
-		margin-left: 0.5rem;
+		margin-left: auto;
+		align-self: center;
 	}
 	.summary {
 		display: flex;
 		justify-content: space-between;
 		align-items: center;
 		margin-bottom: 0.5rem;
+		font-size: 0.875rem;
+		color: #4b5563;
+	}
+	.summary label {
+		display: flex;
+		gap: 0.5rem;
+		align-items: center;
 	}
 	table {
 		width: 100%;
 		border-collapse: collapse;
+		background: #fff;
+		border: 1px solid #e5e7eb;
 	}
 	th,
 	td {
-		border: 1px solid #d1d5db;
-		padding: 0.4rem 0.6rem;
+		border-bottom: 1px solid #e5e7eb;
+		padding: 0.6rem 0.75rem;
 		text-align: left;
 	}
 	th {
 		background: #f3f4f6;
+		font-size: 0.875rem;
+	}
+	tbody tr:hover {
+		background: #f9fafb;
 	}
 	.sort {
 		all: unset;
 		cursor: pointer;
-		font-weight: 700;
+		font-weight: 600;
 	}
 	.pagination {
 		display: flex;
@@ -240,14 +257,24 @@
 		align-items: center;
 		margin-top: 1rem;
 	}
+	.pagination button {
+		padding: 0.3rem 0.7rem;
+	}
 	.pagination .current {
-		background: #1f2937;
+		background: #111827;
+		border-color: #111827;
 		color: #fff;
 	}
 	.page-info {
 		margin-left: 0.75rem;
+		font-size: 0.875rem;
+		color: #4b5563;
 	}
 	.empty {
-		color: #555;
+		padding: 1.5rem;
+		background: #fff;
+		border: 1px solid #e5e7eb;
+		color: #6b7280;
+		text-align: center;
 	}
 </style>

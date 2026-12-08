@@ -59,7 +59,7 @@
 </script>
 
 <svelte:head>
-	<title>Svelte Tutorial | mono-front</title>
+	<title>Svelte Tutorial | User Management</title>
 </svelte:head>
 
 <h1>Svelte Tutorial</h1>

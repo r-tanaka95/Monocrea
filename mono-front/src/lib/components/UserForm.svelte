@@ -64,21 +64,26 @@
 <style>
 	.user-form {
 		display: grid;
-		gap: 0.75rem;
+		gap: 1rem;
 		max-width: 28rem;
+		padding: 1.5rem;
+		background: #fff;
+		border: 1px solid #e5e7eb;
+		border-radius: 8px;
 	}
 	label {
 		display: grid;
-		gap: 0.25rem;
+		gap: 0.3rem;
+		font-size: 0.875rem;
 		font-weight: 600;
 	}
 	input {
-		font: inherit;
-		padding: 0.4rem 0.5rem;
+		font-size: 1rem;
 		font-weight: normal;
 	}
 	.error {
-		color: #b00020;
+		color: #b91c1c;
 		margin: 0;
+		font-size: 0.875rem;
 	}
 </style>

@@ -38,7 +38,7 @@
 </script>
 
 <svelte:head>
-	<title>User {user.id} | mono-front</title>
+	<title>User {user.id} | User Management</title>
 </svelte:head>
 
 <h1>User Detail</h1>
@@ -63,21 +63,30 @@
 <p><a href={resolve('/users')}>Back to search</a></p>
 
 <style>
+	.id {
+		color: #4b5563;
+		margin: -0.75rem 0 1.25rem;
+	}
 	.message {
 		color: #065f46;
 		background: #d1fae5;
-		padding: 0.5rem 0.75rem;
+		border-radius: 6px;
+		padding: 0.6rem 0.9rem;
 		max-width: 28rem;
+		box-sizing: border-box;
 	}
 	.danger {
-		margin-top: 1.5rem;
+		margin-top: 1.25rem;
 	}
 	.delete {
-		background: #b00020;
-		color: #fff;
-		border: none;
+		background: #fff;
+		border-color: #fca5a5;
+		color: #b91c1c;
+	}
+	.delete:hover:not(:disabled) {
+		background: #fef2f2;
 	}
 	.error {
-		color: #b00020;
+		color: #b91c1c;
 	}
 </style>

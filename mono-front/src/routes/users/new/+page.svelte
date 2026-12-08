@@ -12,7 +12,7 @@
 </script>
 
 <svelte:head>
-	<title>New User | mono-front</title>
+	<title>New User | User Management</title>
 </svelte:head>
 
 <h1>New User</h1>
