@@ -1,0 +1,31 @@
+{
+  "name": "mono-e2e",
+  "version": "1.0.0",
+  "description": "End-to-end tests for mono-front + mono-back",
+  "scripts": {
+    "test": "playwright test",
+    "test:mock": "cross-env API_TARGET=mock playwright test",
+    "test:ui": "playwright test --ui",
+    "test:debug": "playwright test --debug",
+    "report": "playwright show-report",
+    "typecheck": "tsc --noEmit -p ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.26.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.26.0",
+  "type": "module",
+  "devDependencies": {
+    "@playwright/test": "^1.65.2",
+    "@types/node": "^26.6.11",
+    "cross-env": "^10.1.0",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "dbaeumer.vscode-eslint",
+    "josevseb.google-java-format-for-vs-code",
+    "vscjava.vscode-lombok",
+    "mhutchie.git-graph",
+    "ms-playwright.playwright",
+    "ms-vscode.js-debug",
+    "svelte.svelte-vscode",
+    "redhat.vscode-quarkus",
+    "sonarsource.sonarlint-vscode",
+    "vscjava.vscode-java-pack"
+  ]
+}

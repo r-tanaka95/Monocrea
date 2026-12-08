@@ -1,0 +1,24 @@
+# PostgreSQL for mono-back (Quarkus dev mode and the packaged app).
+#   docker compose up -d     # start
+#   docker compose down      # stop (data is kept in the "pgdata" volume)
+#   docker compose down -v   # stop and delete the data
+services:
+  postgres:
+    image: postgres:18
+    container_name: monocrea-postgres
+    environment:
+      POSTGRES_DB: monocrea
+      POSTGRES_USER: monocrea
+      POSTGRES_PASSWORD: monocrea
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U monocrea -d monocrea"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:
