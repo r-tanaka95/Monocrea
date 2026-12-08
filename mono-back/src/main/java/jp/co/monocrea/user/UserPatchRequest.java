@@ -12,4 +12,11 @@ public record UserPatchRequest(
     @Pattern(regexp = "(?s).*\\S.*", message = "email must not be blank")
         @Email(message = "email must be a valid email address")
         @Size(max = 254, message = "email must be at most 254 characters")
-        String email) {}
+        String email) {
+
+  /** Surrounding spaces are removed before validation. */
+  public UserPatchRequest {
+    name = name == null ? null : name.strip();
+    email = email == null ? null : email.strip();
+  }
+}

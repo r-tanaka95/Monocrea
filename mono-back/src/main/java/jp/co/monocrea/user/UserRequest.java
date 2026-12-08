@@ -16,11 +16,9 @@ public record UserRequest(
         @Size(max = 254, message = "email must be at most 254 characters")
         String email) {
 
-  public String trimmedName() {
-    return name.strip();
-  }
-
-  public String trimmedEmail() {
-    return email.strip();
+  /** Surrounding spaces are removed before validation, so " a@example.com " is accepted. */
+  public UserRequest {
+    name = name == null ? null : name.strip();
+    email = email == null ? null : email.strip();
   }
 }

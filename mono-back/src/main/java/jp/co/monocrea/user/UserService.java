@@ -37,7 +37,7 @@ public class UserService {
   }
 
   public UserResponse create(UserRequest request) {
-    User user = new User(request.trimmedName(), request.trimmedEmail());
+    User user = new User(request.name(), request.email());
     repository.persist(user);
     repository.flush(); // assigns the generated ID before it is returned
     return UserResponse.from(user);
@@ -49,8 +49,8 @@ public class UserService {
         .findByIdOptional(id)
         .map(
             user -> {
-              user.setName(request.trimmedName());
-              user.setEmail(request.trimmedEmail());
+              user.setName(request.name());
+              user.setEmail(request.email());
               return UserResponse.from(user);
             });
   }
@@ -62,10 +62,10 @@ public class UserService {
         .map(
             user -> {
               if (request.name() != null) {
-                user.setName(request.name().strip());
+                user.setName(request.name());
               }
               if (request.email() != null) {
-                user.setEmail(request.email().strip());
+                user.setEmail(request.email());
               }
               return UserResponse.from(user);
             });
