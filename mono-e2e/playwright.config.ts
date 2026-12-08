@@ -13,8 +13,6 @@ export default defineConfig({
 	reporter: [['list'], ['html', { open: 'never' }]],
 	use: {
 		baseURL: FRONT_URL,
-		// Record a trace for every test so the results can be checked in the Trace Viewer
-		// (`pnpm exec playwright show-trace` or the HTML report).
 		trace: 'on',
 		screenshot: 'only-on-failure'
 	},
@@ -22,7 +20,6 @@ export default defineConfig({
 		{ name: 'chromium', use: { ...devices['Desktop Chrome'] } },
 		{ name: 'firefox', use: { ...devices['Desktop Firefox'] } }
 	],
-	// Start the API and the frontend unless they are already running.
 	webServer: [
 		target === 'mock'
 			? {

@@ -6,7 +6,6 @@
 
 	let { data }: PageProps = $props();
 
-	// Form inputs start from the URL and are edited locally until "Search" is pressed.
 	// svelte-ignore state_referenced_locally
 	let id = $state(data.search.id);
 	// svelte-ignore state_referenced_locally
@@ -18,8 +17,7 @@
 		{ field: 'email', label: 'Email' }
 	];
 
-	// The search the user last asked for. It follows the loaded data, but is updated as soon as a
-	// navigation starts, so a second action before the first finishes builds on the newest state.
+	// keep the latest request so quick consecutive clicks don't use old values
 	let requested = $derived(data.search);
 
 	let sortField = $derived(data.search.sort.replace(/^-/, ''));
@@ -64,7 +62,7 @@
 		return sortDesc ? 'descending' : 'ascending';
 	}
 
-	// Show at most 7 page buttons around the current page.
+	// max 7 page buttons
 	let pageNumbers = $derived.by(() => {
 		const { pages } = data.result;
 		const current = Math.min(data.search.page, pages);

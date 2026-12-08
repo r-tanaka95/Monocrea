@@ -9,7 +9,6 @@
 
 	let { initial = { name: '', email: '' }, submitLabel, onsubmit }: Props = $props();
 
-	// Editable copies of the initial values; the form owns these after mount.
 	// svelte-ignore state_referenced_locally
 	let name = $state(initial.name);
 	// svelte-ignore state_referenced_locally

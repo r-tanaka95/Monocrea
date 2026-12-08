@@ -9,7 +9,6 @@
 
 	let { data }: PageProps = $props();
 
-	// Follows the loaded user, but can be overwritten locally after an update.
 	let user = $derived(data.user);
 
 	let message = $state(page.url.searchParams.get('created') ? 'User registered.' : '');

@@ -1,4 +1,3 @@
-<!-- Tutorial "Props": declaring props with $props(), including defaults and spreads. -->
 <script lang="ts">
 	interface Props {
 		name: string;

@@ -7,7 +7,6 @@ import java.util.List;
 import jp.co.monocrea.common.PageRequest;
 import jp.co.monocrea.common.PageResponse;
 
-/** Database access for {@link User} (Hibernate ORM with Panache, repository pattern). */
 @ApplicationScoped
 public class UserRepository implements PanacheRepository<User> {
 

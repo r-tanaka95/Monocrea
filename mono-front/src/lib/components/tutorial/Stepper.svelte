@@ -1,4 +1,3 @@
-<!-- Tutorial "Events": component events are callback props. -->
 <script lang="ts">
 	let { increment, decrement }: { increment: () => void; decrement: () => void } = $props();
 </script>

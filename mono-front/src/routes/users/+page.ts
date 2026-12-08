@@ -7,7 +7,6 @@ function positiveInt(value: string | null, fallback: number): number {
 	return Number.isFinite(n) && n > 0 ? n : fallback;
 }
 
-/** The search state lives in the URL, so results survive reloads and can be bookmarked. */
 export const load: PageLoad = async ({ fetch, url }) => {
 	const params = url.searchParams;
 	const perPage = positiveInt(params.get('perPage'), DEFAULT_PER_PAGE);

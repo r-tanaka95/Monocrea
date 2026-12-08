@@ -1,7 +1,3 @@
-# PostgreSQL for mono-back (Quarkus dev mode and the packaged app).
-#   docker compose up -d     # start
-#   docker compose down      # stop (data is kept in the "pgdata" volume)
-#   docker compose down -v   # stop and delete the data
 services:
   postgres:
     image: postgres:18

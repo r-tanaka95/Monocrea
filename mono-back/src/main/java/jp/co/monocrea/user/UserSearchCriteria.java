@@ -10,19 +10,6 @@ import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 
-/**
- * Search conditions written in json-server v1 query syntax, translated to an HQL where clause.
- *
- * <ul>
- *   <li>Filters: {@code field=value} or {@code field:operator=value}, for the fields {@code id},
- *       {@code name} and {@code email}. Operators: {@code eq} (default), {@code ne}, {@code lt},
- *       {@code lte}, {@code gt}, {@code gte}, {@code in} (comma-separated), and the
- *       case-insensitive {@code contains}, {@code startsWith}, {@code endsWith}.
- *   <li>Sort: {@code _sort=name,-id} ({@code -} means descending).
- * </ul>
- *
- * Unknown fields, operators and sort keys are ignored.
- */
 public final class UserSearchCriteria {
 
   private static final Set<String> FIELDS = Set.of("id", "name", "email");
@@ -57,7 +44,6 @@ public final class UserSearchCriteria {
     return criteria;
   }
 
-  /** HQL where clause (without the {@code where} keyword). */
   public String where() {
     return clauses.isEmpty() ? "1 = 1" : String.join(" and ", clauses);
   }
@@ -79,7 +65,6 @@ public final class UserSearchCriteria {
       case "in" -> addIn(field, value);
       case "eq", "ne", "lt", "lte", "gt", "gte" -> addComparison(field, op, value);
       default -> {
-        // Unknown operator: ignored.
       }
     }
   }
@@ -87,7 +72,7 @@ public final class UserSearchCriteria {
   private void addComparison(String field, String op, String value) {
     Object typed = typedValue(field, value);
     if (typed == null) {
-      // e.g. id=abc: no ID can match, so "ne" is always true and everything else is always false.
+      // id is not a number: nothing matches (except for ne)
       if (!op.equals("ne")) {
         clauses.add("1 = 0");
       }
@@ -124,7 +109,6 @@ public final class UserSearchCriteria {
     clauses.add("lower(" + column + ") like :" + param(pattern.toLowerCase(Locale.ROOT)) + " escape '\\'");
   }
 
-  /** The value converted to the field's Java type, or {@code null} if it cannot be converted. */
   private static Object typedValue(String field, String value) {
     if (!field.equals("id")) {
       return value;
@@ -162,7 +146,7 @@ public final class UserSearchCriteria {
         sort = sort == null ? Sort.by(field, direction) : sort.and(field, direction);
       }
     }
-    // Always end with the ID so that pages are stable when other values are equal.
+    // sort by id last so paging is stable
     if (sort == null) {
       return Sort.by("id");
     }

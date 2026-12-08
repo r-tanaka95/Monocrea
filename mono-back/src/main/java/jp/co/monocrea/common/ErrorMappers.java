@@ -10,7 +10,6 @@ import org.jboss.resteasy.reactive.server.ServerExceptionMapper;
 import tools.jackson.core.JacksonException;
 import tools.jackson.databind.exc.MismatchedInputException;
 
-/** Turns exceptions into json-server style error bodies: {@code {"error": "..."}}. */
 public class ErrorMappers {
 
   public record ErrorResponse(String error) {}
@@ -20,7 +19,6 @@ public class ErrorMappers {
     return Response.status(Response.Status.NOT_FOUND).entity(new ErrorResponse("Not Found")).build();
   }
 
-  /** The body is JSON, but not an object of the expected shape (for example an array). */
   @ServerExceptionMapper
   public Response mismatchedJson(MismatchedInputException e) {
     return badRequest("Body must be a JSON object");
@@ -31,7 +29,6 @@ public class ErrorMappers {
     return badRequest("Body must be a JSON object");
   }
 
-  /** Quarkus wraps JSON syntax errors in a 400 WebApplicationException; give it a JSON body. */
   @ServerExceptionMapper
   public Response webApplication(WebApplicationException e) {
     if (e.getCause() instanceof JacksonException) {

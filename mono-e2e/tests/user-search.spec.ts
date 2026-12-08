@@ -1,12 +1,7 @@
 import { expect, open, test } from '../support/fixtures';
 
-/**
- * Sorting, pagination, validation and error screens.
- * Every test narrows the search to its own unique token so it only sees its own data.
- */
 
 test('sort the result list by clicking column headers', async ({ page, users, token }) => {
-	// Created out of order on purpose.
 	await users.create(`${token} Bravo`, `b.${token}@example.com`);
 	await users.create(`${token} Charlie`, `a.${token}@example.com`);
 	await users.create(`${token} Alpha`, `c.${token}@example.com`);

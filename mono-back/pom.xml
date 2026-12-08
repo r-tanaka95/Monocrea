@@ -14,7 +14,6 @@
         <quarkus.platform.artifact-id>quarkus-bom</quarkus.platform.artifact-id>
         <quarkus.platform.group-id>io.quarkus.platform</quarkus.platform.group-id>
         <quarkus.platform.version>4.0.1</quarkus.platform.version>
-        <!-- Run the @QuarkusIntegrationTest classes on "./mvnw verify". -->
         <skipITs>false</skipITs>
         <surefire-plugin.version>3.5.6</surefire-plugin.version>
     </properties>

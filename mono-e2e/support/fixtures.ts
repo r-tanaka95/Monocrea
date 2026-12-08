@@ -7,7 +7,6 @@ export interface User {
 	email: string;
 }
 
-/** Creates test data directly through the REST API and removes it after each test. */
 export class UserApi {
 	private readonly created = new Set<string>();
 
@@ -21,7 +20,6 @@ export class UserApi {
 		return user;
 	}
 
-	/** Remembers an ID created through the UI so it is cleaned up too. */
 	track(id: string) {
 		this.created.add(id);
 	}
@@ -32,17 +30,12 @@ export class UserApi {
 
 	async cleanup() {
 		for (const id of this.created) {
-			// Already-deleted users return 404, which is fine here.
 			await this.request.delete(`${API_URL}/users/${encodeURIComponent(id)}`);
 		}
 		this.created.clear();
 	}
 }
 
-/**
- * Opens a page and waits until SvelteKit has hydrated it.
- * Clicking before hydration would submit forms as plain HTML instead of running the app's code.
- */
 export async function open(page: Page, path: string) {
 	const response = await page.goto(path);
 	await waitForApp(page);
@@ -53,7 +46,6 @@ export async function waitForApp(page: Page) {
 	await page.locator('body[data-hydrated="true"]').waitFor();
 }
 
-/** A token unique to one test, so parallel tests never see each other's data. */
 function uniqueToken(): string {
 	return `e2e${Date.now().toString(36)}${Math.random().toString(36).slice(2, 7)}`;
 }

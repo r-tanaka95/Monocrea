@@ -22,14 +22,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 
-/**
- * Tests of the /users REST API over HTTP with REST Assured.
- *
- * <p>Runs in-process as a {@code @QuarkusTest} ("./mvnw test") and again against the packaged
- * application as a {@code @QuarkusIntegrationTest} ({@link UserResourceIT}, "./mvnw verify").
- * Both use a PostgreSQL container started by Quarkus Dev Services. Every test uses its own unique
- * token in user names, so tests do not depend on each other's data.
- */
 @QuarkusTest
 class UserResourceTest {
 
@@ -39,8 +31,6 @@ class UserResourceTest {
   void newToken() {
     token = "t" + UUID.randomUUID().toString().replace("-", "").substring(0, 12);
   }
-
-  // ---------------------------------------------------------------- helpers
 
   static String createUser(String name, String email) {
     return given()
@@ -57,8 +47,6 @@ class UserResourceTest {
   static ValidatableResponse list(Map<String, ?> query) {
     return given().queryParams(query).when().get("/users").then().statusCode(200);
   }
-
-  // ---------------------------------------------------------------- create
 
   @Nested
   class Create {
@@ -142,8 +130,6 @@ class UserResourceTest {
     }
   }
 
-  // ---------------------------------------------------------------- read one
-
   @Nested
   class Read {
 
@@ -168,8 +154,6 @@ class UserResourceTest {
     }
   }
 
-  // ---------------------------------------------------------------- update
-
   @Nested
   class Update {
 
@@ -188,7 +172,6 @@ class UserResourceTest {
           .body("name", equalTo("After " + token))
           .body("email", equalTo("after." + token + "@example.com"));
 
-      // The change was committed.
       given().when().get("/users/{id}", id).then().body("name", equalTo("After " + token));
     }
 
@@ -205,7 +188,6 @@ class UserResourceTest {
           .statusCode(400)
           .body("error", equalTo("email is required"));
 
-      // Nothing was changed.
       given().when().get("/users/{id}", id).then().body("email", equalTo(token + "@example.com"));
     }
 
@@ -237,8 +219,6 @@ class UserResourceTest {
     }
   }
 
-  // ---------------------------------------------------------------- delete
-
   @Nested
   class Delete {
 
@@ -258,8 +238,6 @@ class UserResourceTest {
       given().when().delete("/users/{id}", id).then().statusCode(404).body("error", equalTo("Not Found"));
     }
   }
-
-  // ---------------------------------------------------------------- search
 
   @Nested
   class Search {
@@ -324,13 +302,10 @@ class UserResourceTest {
           .body("email", contains("1." + token + "@example.com", "3." + token + "@example.com", "2." + token + "@example.com"));
       list(Map.of("name:contains", token, "_sort", "-name,-email"))
           .body("email", contains("2." + token + "@example.com", "3." + token + "@example.com", "1." + token + "@example.com"));
-      // Unknown sort keys are ignored; the default order is by ID.
       list(Map.of("name:contains", token, "_sort", "password"))
           .body("email", contains("2." + token + "@example.com", "3." + token + "@example.com", "1." + token + "@example.com"));
     }
   }
-
-  // ---------------------------------------------------------------- pagination
 
   @Nested
   class Pagination {
@@ -364,14 +339,11 @@ class UserResourceTest {
     void defaultsAndOutOfRangeValuesAreNormalized() {
       createSeven();
 
-      // _per_page defaults to 10.
       list(Map.of("name:contains", token, "_page", 1)).body("pages", equalTo(1)).body("data", hasSize(7));
-      // A page past the end is clamped to the last page.
       list(Map.of("name:contains", token, "_sort", "name", "_page", 99, "_per_page", 5))
           .body("data.name", contains(token + " User 06", token + " User 07"))
           .body("prev", equalTo(1))
           .body("next", nullValue());
-      // Page 0 becomes 1, and _per_page below 1 becomes 1.
       list(Map.of("name:contains", token, "_page", 0, "_per_page", 0))
           .body("pages", equalTo(7))
           .body("prev", nullValue())
@@ -388,8 +360,6 @@ class UserResourceTest {
           .body("data", empty());
     }
   }
-
-  // ---------------------------------------------------------------- CORS
 
   @Test
   void allowsCallsFromTheFrontendDevServer() {

@@ -7,7 +7,7 @@
 
 	let { children }: LayoutProps = $props();
 
-	// Used by the E2E tests to wait until the page is interactive.
+	// e2e tests wait for this before clicking
 	onMount(() => {
 		document.body.dataset.hydrated = 'true';
 	});

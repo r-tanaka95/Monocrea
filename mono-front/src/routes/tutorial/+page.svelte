@@ -1,18 +1,14 @@
-<!--
-  Svelte Tutorial (https://svelte.dev/tutorial/svelte/welcome-to-svelte),
-  "Introduction" through "Bindings", collected on one page.
--->
 <script lang="ts">
 	import PackageInfo from '#lib/components/tutorial/PackageInfo.svelte';
 	import Stepper from '#lib/components/tutorial/Stepper.svelte';
 	import logo from '#lib/assets/favicon.svg';
 
-	// --- Introduction ---
+	// Introduction
 	const name = 'Svelte';
 	const src = logo;
 	const htmlString = 'this string contains some <strong>HTML!!!</strong>';
 
-	// --- Reactivity: $state, deep state, $derived, $effect ---
+	// Reactivity
 	let count = $state(0);
 	let numbers = $state([1, 2, 3, 4]);
 	let total = $derived(numbers.reduce((t, n) => t + n, 0));
@@ -24,10 +20,10 @@
 		return () => clearInterval(id);
 	});
 
-	// --- Props ---
+	// Props
 	const pkg = { name: 'svelte', version: 5, speed: 'blazing', website: 'https://svelte.dev' };
 
-	// --- Logic: if / each / await ---
+	// Logic
 	const colors = ['red', 'orange', 'yellow', 'green', 'blue', 'indigo', 'violet'];
 	let selected = $state(colors[0]);
 
@@ -42,11 +38,11 @@
 	}
 	let promise = $state(getRandomNumber());
 
-	// --- Events ---
+	// Events
 	let m = $state({ x: 0, y: 0 });
 	let stepperValue = $state(0);
 
-	// --- Bindings ---
+	// Bindings
 	let typed = $state('world');
 	let a = $state(1);
 	let b = $state(2);

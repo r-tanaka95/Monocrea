@@ -7,7 +7,6 @@ import jakarta.ws.rs.core.MultivaluedHashMap;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-/** Plain unit tests (no Quarkus) for the json-server query translation. */
 class UserSearchCriteriaTest {
 
   private static List<String> columns(Sort sort) {

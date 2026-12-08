@@ -7,7 +7,6 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
-/** A row of the {@code users} table (created by Flyway: V1__create_users_table.sql). */
 @Entity
 @Table(name = "users")
 public class User {
@@ -23,7 +22,6 @@ public class User {
   private String email;
 
   protected User() {
-    // for JPA
   }
 
   public User(String name, String email) {

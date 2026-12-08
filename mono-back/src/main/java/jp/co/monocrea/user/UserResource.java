@@ -21,20 +21,6 @@ import java.util.Optional;
 import java.util.function.LongFunction;
 import jp.co.monocrea.common.PageRequest;
 
-/**
- * REST endpoint for users, compatible with json-server v1's {@code /users} resource.
- *
- * <pre>
- * GET    /users              list (filter, _sort; paginated envelope when _page is given)
- * GET    /users/{id}         one user
- * POST   /users              create (201)
- * PUT    /users/{id}         replace name and email
- * PATCH  /users/{id}         change some properties
- * DELETE /users/{id}         delete, returns the deleted user
- * </pre>
- *
- * An unknown or non-numeric ID returns 404 {@code {"error":"Not Found"}}.
- */
 @Path("/users")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
@@ -51,7 +37,6 @@ public class UserResource {
     MultivaluedMap<String, String> query = uriInfo.getQueryParameters();
     UserSearchCriteria criteria = UserSearchCriteria.from(query);
 
-    // Like json-server, a list without _page is a plain array.
     Integer page = parseIntOrNull(query.getFirst("_page"));
     if (page == null) {
       return Response.ok(service.search(criteria)).build();
@@ -97,10 +82,6 @@ public class UserResource {
     return withId(id, service::delete);
   }
 
-  /**
-   * Runs {@code action} with the numeric ID, or answers 404 when the ID is not a number or the
-   * action finds no user. IDs are numbers in the database but strings in JSON.
-   */
   private static UserResponse withId(String id, LongFunction<Optional<UserResponse>> action) {
     long userId;
     try {

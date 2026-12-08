@@ -7,10 +7,6 @@ import java.util.Optional;
 import jp.co.monocrea.common.PageRequest;
 import jp.co.monocrea.common.PageResponse;
 
-/**
- * Use cases for users. Each public method is one transaction: it commits when the method returns
- * and rolls back when it throws a {@link RuntimeException}.
- */
 @ApplicationScoped
 @Transactional
 public class UserService {
@@ -43,7 +39,6 @@ public class UserService {
     return UserResponse.from(user);
   }
 
-  /** Replaces name and email. Empty if the user does not exist. */
   public Optional<UserResponse> update(long id, UserRequest request) {
     return repository
         .findByIdOptional(id)
@@ -55,7 +50,6 @@ public class UserService {
             });
   }
 
-  /** Changes only the given properties. Empty if the user does not exist. */
   public Optional<UserResponse> patch(long id, UserPatchRequest request) {
     return repository
         .findByIdOptional(id)
@@ -71,7 +65,6 @@ public class UserService {
             });
   }
 
-  /** Deletes the user and returns it as it was. Empty if the user does not exist. */
   public Optional<UserResponse> delete(long id) {
     return repository
         .findByIdOptional(id)
