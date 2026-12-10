@@ -4,6 +4,9 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+patchedDependencies:
+  json-server@1.0.0-beta.15: 647dc70bbc0cf4795965e196d3c072ccf38a6038f17e038e522c73850a20b7ec
+
 importers:
 
   .:
@@ -23,6 +26,9 @@ importers:
       '@types/node':
         specifier: ^26
         version: 26.6.11
+      cross-env:
+        specifier: ^10.1.0
+        version: 10.1.0
       eslint:
         specifier: ^10.15.0
         version: 10.16.0
@@ -37,7 +43,7 @@ importers:
         version: 17.15.0
       json-server:
         specifier: 1.0.0-beta.15
-        version: 1.0.0-beta.15
+        version: 1.0.0-beta.15(patch_hash=647dc70bbc0cf4795965e196d3c072ccf38a6038f17e038e522c73850a20b7ec)
       prettier:
         specifier: ^3.10.1
         version: 3.10.2
@@ -67,6 +73,9 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@epic-web/invariant@1.0.0':
+    resolution: {integrity: sha512-lrTPqgvfFQtR/eY/qkIzp98OGdNJu0m5ji3q/nJI8v3SXkRKEnWiOxMmbvcSoAIzv/cGiuvRy57k4suKQSAdwA==}
 
   '@eslint-community/eslint-utils@4.10.1':
     resolution: {integrity: sha512-cuadcxVFE8sDK6iWJbs8Sn0av2Nrh2QSGQhVlBW9AaAHqHwjWsZHT8LJ4hFGPh7ASBV2deFdM7H/DPjulmh8rg==}
@@ -510,6 +519,11 @@ packages:
   cookie@2.0.2:
     resolution: {integrity: sha512-SL0cVuEdETEp7pN0FuZb01toc3vnODEfVUCooxG1SJN0yIirh7JMb9X9bvfCFf0vzzbT68RdbKDHYTiWy7a7iw==}
     engines: {node: '>=22'}
+
+  cross-env@10.1.0:
+    resolution: {integrity: sha512-GsYosgnACZTADcmEyJctkJIoqAhHjttw7RsFrVoJNXbsWWqaq6Ym+7kZjq6mS45O0jij6vtiReppKQEtqWy6Dw==}
+    engines: {node: '>=20'}
+    hasBin: true
 
   cross-spawn@7.1.2:
     resolution: {integrity: sha512-8BPK2r+sKWC8sDinRwLwrFMq2lXTBBwzYYEB9LiCznfMurOi4FOvQflq3XOLGG+HPdMSVpe+k/s96+AtDEOgPg==}
@@ -1174,6 +1188,8 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
+  '@epic-web/invariant@1.0.0': {}
+
   '@eslint-community/eslint-utils@4.10.1(eslint@10.16.0)':
     dependencies:
       eslint: 10.16.0
@@ -1577,6 +1593,11 @@ snapshots:
 
   cookie@2.0.2: {}
 
+  cross-env@10.1.0:
+    dependencies:
+      '@epic-web/invariant': 1.0.0
+      cross-spawn: 7.1.2
+
   cross-spawn@7.1.2:
     dependencies:
       path-key: 3.1.1
@@ -1782,7 +1803,7 @@ snapshots:
 
   json-schema-traverse@0.4.1: {}
 
-  json-server@1.0.0-beta.15:
+  json-server@1.0.0-beta.15(patch_hash=647dc70bbc0cf4795965e196d3c072ccf38a6038f17e038e522c73850a20b7ec):
     dependencies:
       '@tinyhttp/app': 3.0.17
       '@tinyhttp/cors': 2.0.1

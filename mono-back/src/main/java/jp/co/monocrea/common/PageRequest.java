@@ -14,6 +14,6 @@ public record PageRequest(int page, int perPage) {
   }
 
   public int currentPage(long totalItems) {
-    return Math.max(1, Math.min(page, pageCount(totalItems)));
+    return Math.clamp(page, 1, pageCount(totalItems));
   }
 }

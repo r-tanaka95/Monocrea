@@ -1,0 +1,60 @@
+diff --git a/lib/matches-where.js b/lib/matches-where.js
+index 46745621274c3960519968b9e573ca7e5a6f2aed..3efe3f6f5a10397fbb8332ebbb73adfb454ff367 100644
+--- a/lib/matches-where.js
++++ b/lib/matches-where.js
+@@ -1,4 +1,6 @@
+ import { WHERE_OPERATORS } from "./where-operators.js";
++// query values like "31" are parsed as numbers, but ids are strings
++const same = (a, b) => a === b || (typeof a !== typeof b && String(a) === String(b));
+ function isJSONObject(value) {
+     return typeof value === 'object' && value !== null && !Array.isArray(value);
+ }
+@@ -44,13 +46,13 @@ export function matchesWhere(obj, where) {
+                     return false;
+                 if (knownOps.includes('gte') && !(field >= op.gte))
+                     return false;
+-                if (knownOps.includes('eq') && !(field === op.eq))
++                if (knownOps.includes('eq') && !same(field, op.eq))
+                     return false;
+-                if (knownOps.includes('ne') && !(field !== op.ne))
++                if (knownOps.includes('ne') && same(field, op.ne))
+                     return false;
+                 if (knownOps.includes('in')) {
+                     const inValues = Array.isArray(op.in) ? op.in : [op.in];
+-                    if (!inValues.some((v) => field === v))
++                    if (!inValues.some((v) => same(field, v)))
+                         return false;
+                 }
+                 if (knownOps.includes('contains')) {
+diff --git a/lib/service.js b/lib/service.js
+index db9f21d8b9ae9462dde09e990972db1eac0da314..708426207c9d7bc92ff8d6f0f5a802ffb45da3ef 100644
+--- a/lib/service.js
++++ b/lib/service.js
+@@ -60,6 +60,7 @@ function deleteDependents(db, name, dependents) {
+ }
+ export class Service {
+     #db;
++    #lastId = 0;
+     constructor(db) {
+         this.#db = db;
+     }
+@@ -93,7 +94,7 @@ export class Service {
+         });
+         results = results.filter((item) => matchesWhere(item, opts.where));
+         if (opts.sort) {
+-            results = sortOn(results, opts.sort.split(','));
++            results = sortOn(results, opts.sort.split(','), { localeOptions: { numeric: true } });
+         }
+         if (opts.page !== undefined) {
+             return paginate(results, opts.page, opts.perPage ?? 10);
+@@ -104,7 +105,9 @@ export class Service {
+         const items = this.#get(name);
+         if (items === undefined || !Array.isArray(items))
+             return;
+-        const item = { ...data, id: randomId() };
++        const maxId = Math.max(this.#lastId, ...items.map((i) => Number(i['id'])).filter(Number.isInteger));
++        this.#lastId = maxId + 1;
++        const item = { ...data, id: String(this.#lastId) };
+         items.push(item);
+         await this.#db.write();
+         return item;

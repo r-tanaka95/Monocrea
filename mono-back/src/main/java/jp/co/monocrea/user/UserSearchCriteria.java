@@ -65,6 +65,7 @@ public final class UserSearchCriteria {
       case "in" -> addIn(field, value);
       case "eq", "ne", "lt", "lte", "gt", "gte" -> addComparison(field, op, value);
       default -> {
+        // unknown operators are ignored
       }
     }
   }
@@ -131,25 +132,37 @@ public final class UserSearchCriteria {
   }
 
   static Sort parseSort(String sortParam) {
-    Sort sort = null;
-    boolean hasId = false;
-    if (sortParam != null) {
-      for (String raw : sortParam.split(",")) {
-        String key = raw.strip();
-        boolean desc = key.startsWith("-");
-        String field = desc ? key.substring(1) : key;
-        if (!FIELDS.contains(field)) {
-          continue;
-        }
-        hasId |= field.equals("id");
-        Sort.Direction direction = desc ? Sort.Direction.Descending : Sort.Direction.Ascending;
-        sort = sort == null ? Sort.by(field, direction) : sort.and(field, direction);
+    List<String> keys =
+        sortParam == null
+            ? List.of()
+            : Arrays.stream(sortParam.split(","))
+                .map(String::strip)
+                .filter(key -> FIELDS.contains(fieldOf(key)))
+                .toList();
+
+    Sort sort = Sort.by("id");
+    if (!keys.isEmpty()) {
+      sort = toSort(keys.get(0));
+      for (String key : keys.subList(1, keys.size())) {
+        sort = sort.and(fieldOf(key), directionOf(key));
+      }
+      // sort by id last so paging is stable
+      if (keys.stream().noneMatch(key -> fieldOf(key).equals("id"))) {
+        sort = sort.and("id");
       }
     }
-    // sort by id last so paging is stable
-    if (sort == null) {
-      return Sort.by("id");
-    }
-    return hasId ? sort : sort.and("id");
+    return sort;
+  }
+
+  private static Sort toSort(String key) {
+    return Sort.by(fieldOf(key), directionOf(key));
+  }
+
+  private static String fieldOf(String sortKey) {
+    return sortKey.startsWith("-") ? sortKey.substring(1) : sortKey;
+  }
+
+  private static Sort.Direction directionOf(String sortKey) {
+    return sortKey.startsWith("-") ? Sort.Direction.Descending : Sort.Direction.Ascending;
   }
 }

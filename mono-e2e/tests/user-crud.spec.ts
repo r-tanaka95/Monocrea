@@ -1,6 +1,5 @@
 import { expect, open, test, waitForApp } from '../support/fixtures';
 
-
 test('register a user from the New User screen (Create)', async ({ page, users, token }) => {
 	const name = `Create ${token}`;
 	const email = `create.${token}@example.com`;

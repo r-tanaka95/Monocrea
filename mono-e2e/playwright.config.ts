@@ -1,5 +1,5 @@
 import { defineConfig, devices } from '@playwright/test';
-import { API_TARGET as target, API_URL, FRONT_URL } from './support/env';
+import { API_TARGET as target, API_URL, FRONT_PORT, FRONT_URL } from './support/env';
 
 const isWindows = process.platform === 'win32';
 const mvnw = isWindows ? 'mvnw.cmd' : './mvnw';
@@ -36,7 +36,7 @@ export default defineConfig({
 					timeout: 300_000
 				},
 		{
-			command: target === 'mock' ? 'pnpm dev:mock --port 5173' : 'pnpm dev --port 5173',
+			command: `${target === 'mock' ? 'pnpm dev:mock' : 'pnpm dev'} --port ${FRONT_PORT} --strictPort`,
 			cwd: '../mono-front',
 			url: FRONT_URL,
 			reuseExistingServer: !process.env.CI

@@ -1,6 +1,5 @@
 import { expect, open, test } from '../support/fixtures';
 
-
 test('sort the result list by clicking column headers', async ({ page, users, token }) => {
 	await users.create(`${token} Bravo`, `b.${token}@example.com`);
 	await users.create(`${token} Charlie`, `a.${token}@example.com`);
@@ -74,4 +73,22 @@ test('an unknown user ID shows a 404 page', async ({ page }) => {
 	const res = await open(page, '/users/does-not-exist');
 	expect(res?.status()).toBe(404);
 	await expect(page.getByText('User does-not-exist was not found')).toBeVisible();
+});
+
+test('IDs are sorted in numeric order', async ({ page }) => {
+	await open(page, '/users?sort=id&perPage=50');
+	const ids = (await page.locator('tbody tr td:first-child').allTextContents()).map(Number);
+	expect(ids.length).toBeGreaterThan(10);
+	expect(ids).toEqual([...ids].sort((a, b) => a - b));
+
+	await page.getByRole('columnheader', { name: /^ID/ }).getByRole('button').click();
+	await expect(page).toHaveURL(/sort=-id/);
+	const desc = (await page.locator('tbody tr td:first-child').allTextContents()).map(Number);
+	expect(desc).toEqual([...desc].sort((a, b) => b - a));
+});
+
+test('a seeded user can be found by ID', async ({ page }) => {
+	await open(page, '/users?id=2');
+	await expect(page.getByText('1 user(s) found')).toBeVisible();
+	await expect(page.locator('tbody tr td:first-child')).toHaveText(['2']);
 });
